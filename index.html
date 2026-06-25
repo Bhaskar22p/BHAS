@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ===== Primary Meta ===== -->
+  <title>Precision Ops — Operations Consulting for Scaling SMBs</title>
+  <meta name="description" content="Precision Ops helps growing SMBs eliminate operational chaos with structured systems, workflow automation, and fractional COO support. Operations audit, SOP creation, and more." />
+  <meta name="keywords" content="operations consulting, fractional COO, SOP creation, workflow automation, SMB operations, business process improvement" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Precision Ops" />
+  <link rel="canonical" href="https://precisionops.co/" />
+
+  <!-- ===== Open Graph / Social ===== -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://precisionops.co/" />
+  <meta property="og:title" content="Precision Ops — Streamline Your Business Operations" />
+  <meta property="og:description" content="We help SMBs eliminate operational chaos with structured systems, workflow automation, and fractional COO support. Book a free consultation." />
+  <meta property="og:image" content="https://precisionops.co/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- ===== Twitter Card ===== -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Precision Ops — Streamline Your Business Operations" />
+  <meta name="twitter:description" content="Operations consulting for growing SMBs. Systems, automation, and fractional COO support." />
+  <meta name="twitter:image" content="https://precisionops.co/og-image.png" />
+
+  <!-- ===== Favicon (SVG) ===== -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%232563eb'/%3E%3Ctext x='16' y='22' font-size='18' font-weight='800' font-family='system-ui' text-anchor='middle' fill='white'%3EPO%3C/text%3E%3C/svg%3E" />
+  <link rel="alternate icon" href="favicon.ico" />
+
+  <!-- ===== Fonts ===== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===== Reset & Base ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      color: #1a1a2e; background: #fafafa; line-height: 1.6; -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    ul { list-style: none; }
+
+    /* ===== Container ===== */
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+    /* ===== Typography ===== */
+    h1, h2, h3 { font-weight: 700; line-height: 1.2; }
+    h1 { font-size: clamp(2rem, 5vw, 3.5rem); letter-spacing: -0.02em; }
+    h2 { font-size: clamp(1.5rem, 3.5vw, 2.25rem); letter-spacing: -0.01em; }
+    h3 { font-size: 1.25rem; }
+
+    .section-label {
+      display: inline-block; font-size: 0.8125rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.08em; color: #2563eb; margin-bottom: 0.75rem;
+    }
+
+    /* ===== Navbar ===== */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      background: rgba(250, 250, 250, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      transition: box-shadow 0.3s;
+    }
+    .navbar.scrolled { box-shadow: 0 1px 12px rgba(0,0,0,0.07); }
+    .navbar .container { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+    .logo { font-weight: 800; font-size: 1.3rem; letter-spacing: -0.03em; color: #1a1a2e; }
+    .logo span { color: #2563eb; }
+    .nav-links { display: flex; gap: 32px; align-items: center; }
+    .nav-links a {
+      font-size: 0.9rem; font-weight: 500; color: #4b5563; transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #2563eb; }
+    .nav-cta {
+      padding: 8px 20px; background: #2563eb; color: #fff !important; border-radius: 6px;
+      font-weight: 600; font-size: 0.875rem; transition: background 0.2s;
+    }
+    .nav-cta:hover { background: #1d4ed8 !important; }
+
+    /* mobile hamburger */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; background: none; border: none; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: #1a1a2e; border-radius: 2px; transition: 0.3s; }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 68px; left: 0; right: 0;
+        background: rgba(250,250,250,0.98); padding: 20px 24px 28px; gap: 20px; border-bottom: 1px solid rgba(0,0,0,0.06);
+        align-items: stretch; }
+      .nav-links.open a { font-size: 1rem; }
+      .nav-links.open .nav-cta { text-align: center; }
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      padding: 140px 0 80px; background: linear-gradient(135deg, #fafafa 0%, #eef2ff 100%);
+    }
+    .hero .container { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .hero-content h1 { margin-bottom: 1.25rem; color: #0f172a; }
+    .hero-content p {
+      font-size: 1.125rem; color: #4b5563; margin-bottom: 2rem; max-width: 480px;
+    }
+    .hero-cta-group { display: flex; gap: 16px; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 32px; background: #2563eb; color: #fff; border-radius: 8px;
+      font-weight: 600; font-size: 1rem; border: none; cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-primary:hover { background: #1d4ed8; transform: translateY(-1px); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 32px; background: transparent; color: #2563eb; border-radius: 8px;
+      font-weight: 600; font-size: 1rem; border: 2px solid #2563eb; cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .btn-secondary:hover { background: #eef2ff; transform: translateY(-1px); }
+
+    .hero-visual {
+      background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
+      border-radius: 16px; padding: 40px; color: #fff; min-height: 320px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .hero-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .stat-value { font-size: 2rem; font-weight: 800; line-height: 1; }
+    .stat-label { font-size: 0.875rem; opacity: 0.8; margin-top: 4px; }
+
+    @media (max-width: 768px) {
+      .hero { padding: 120px 0 60px; }
+      .hero .container { grid-template-columns: 1fr; gap: 40px; }
+      .hero-visual { min-height: 200px; padding: 30px; }
+    }
+
+    /* ===== Trust Bar ===== */
+    .trust-bar {
+      padding: 40px 0; background: #fff; border-bottom: 1px solid rgba(0,0,0,0.04);
+    }
+    .trust-bar p { text-align: center; font-size: 0.8125rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9ca3af; font-weight: 600; margin-bottom: 20px; }
+    .trust-logos { display: flex; justify-content: center; flex-wrap: wrap; gap: 40px 60px; }
+    .trust-logos span { font-weight: 700; font-size: 1.1rem; color: #d1d5db; letter-spacing: -0.01em; }
+
+    /* ===== Sections ===== */
+    section { padding: 80px 0; }
+    .section-title { text-align: center; max-width: 640px; margin: 0 auto 48px; }
+    .section-title p { color: #6b7280; margin-top: 12px; font-size: 1.0625rem; }
+
+    /* ===== Services ===== */
+    .services { background: #fff; }
+    .services-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 28px;
+    }
+    .service-card {
+      background: #fafafa; border: 1px solid #f0f0f0; border-radius: 12px;
+      padding: 32px 28px; transition: box-shadow 0.25s, transform 0.2s;
+    }
+    .service-card:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.06); transform: translateY(-3px); }
+    .service-icon {
+      width: 48px; height: 48px; border-radius: 10px; display: flex; align-items: center;
+      justify-content: center; font-size: 1.4rem; margin-bottom: 16px;
+    }
+    .service-card h3 { margin-bottom: 8px; }
+    .service-card p { color: #6b7280; font-size: 0.9375rem; }
+
+    /* ===== About / Approach ===== */
+    .approach { background: #fafafa; }
+    .approach-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .approach-content h2 { margin-bottom: 20px; }
+    .approach-content p { color: #6b7280; margin-bottom: 16px; font-size: 1.0625rem; }
+    .approach-steps { display: flex; flex-direction: column; gap: 20px; }
+    .step { display: flex; gap: 16px; align-items: flex-start; padding: 20px; background: #fff; border-radius: 10px; border: 1px solid #f0f0f0; }
+    .step-num {
+      width: 36px; height: 36px; border-radius: 8px; background: #2563eb; color: #fff;
+      display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.875rem; flex-shrink: 0;
+    }
+    .step h4 { font-size: 1rem; margin-bottom: 4px; }
+    .step p { font-size: 0.875rem; color: #6b7280; margin: 0; }
+
+    @media (max-width: 768px) {
+      .approach-grid { grid-template-columns: 1fr; gap: 32px; }
+    }
+
+    /* ===== Results / KPIs ===== */
+    .results { background: #fff; }
+    .results-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 32px; text-align: center; }
+    .result-item .number { font-size: 2.5rem; font-weight: 800; color: #2563eb; line-height: 1; margin-bottom: 4px; }
+    .result-item .label { font-weight: 500; color: #6b7280; font-size: 0.9375rem; }
+
+    /* ===== Contact ===== */
+    .contact { background: linear-gradient(135deg, #eef2ff 0%, #fafafa 100%); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .contact-info h2 { margin-bottom: 16px; }
+    .contact-info p { color: #6b7280; margin-bottom: 24px; }
+    .contact-detail { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; color: #4b5563; font-size: 0.9375rem; }
+    .contact-detail .icon { font-size: 1.2rem; }
+
+    .contact-form { background: #fff; padding: 36px; border-radius: 12px; box-shadow: 0 4px 24px rgba(0,0,0,0.04); border: 1px solid #f0f0f0; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label { display: block; font-size: 0.875rem; font-weight: 500; color: #374151; margin-bottom: 6px; }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; padding: 12px 14px; border: 1px solid #d1d5db; border-radius: 8px; font-size: 0.9375rem;
+      font-family: inherit; transition: border-color 0.2s, box-shadow 0.2s; background: #fff;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+    }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-submit { width: 100%; justify-content: center; }
+
+    @media (max-width: 768px) {
+      .contact-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ===== Footer ===== */
+    .footer { padding: 40px 0; background: #0f172a; color: #94a3b8; }
+    .footer .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .footer .logo { color: #fff; }
+    .footer p { font-size: 0.875rem; }
+
+    /* ===== Toast ===== */
+    .toast {
+      position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+      background: #0f172a; color: #fff; padding: 14px 28px; border-radius: 8px;
+      font-size: 0.9375rem; font-weight: 500; box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+      opacity: 0; transition: opacity 0.35s, transform 0.35s; pointer-events: none; z-index: 2000;
+    }
+    .toast.show { opacity: 1; pointer-events: auto; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== Navbar ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="#" class="logo" aria-label="Precision Ops home">Precision<span>Ops</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="#services">Services</a>
+        <a href="#approach">Approach</a>
+        <a href="#results">Results</a>
+        <a href="#contact" class="nav-cta">Book a Consultation</a>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Toggle navigation menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ===== Hero ===== -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <span class="section-label">Operational Excellence for SMBs</span>
+        <h1>Scale smarter. Stop firefighting.</h1>
+        <p>
+          We help growing businesses eliminate operational chaos with structured systems,
+          workflow automation, and hands-on fractional COO support — so you can focus on growth.
+        </p>
+        <div class="hero-cta-group">
+          <a href="#contact" class="btn-primary">Book a Free Consultation →</a>
+          <a href="#services" class="btn-secondary">Explore Services</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-stats">
+          <div>
+            <div class="stat-value">40%</div>
+            <div class="stat-label">Avg. efficiency gain</div>
+          </div>
+          <div>
+            <div class="stat-value">12+ mo</div>
+            <div class="stat-label">Avg. client retention</div>
+          </div>
+          <div>
+            <div class="stat-value">50+</div>
+            <div class="stat-label">SMBs transformed</div>
+          </div>
+          <div>
+            <div class="stat-value">98</div>
+            <div class="stat-label">Net Promoter Score</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Trust Bar ===== -->
+  <div class="trust-bar">
+    <div class="container">
+      <p>Trusted by growing companies across industries</p>
+      <div class="trust-logos">
+        <span>Nexus Retail</span>
+        <span>Pinnacle Services</span>
+        <span>SwiftLogistics</span>
+        <span>Elevate Agency</span>
+        <span>Coastline E‑Comm</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Services ===== -->
+  <section class="services" id="services" aria-label="Our services">
+    <div class="container">
+      <div class="section-title">
+        <span class="section-label">What We Do</span>
+        <h2>Operations consulting tailored for SMBs</h2>
+        <p>Hands-on support that builds scalable systems — without the overhead of a full-time executive.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon" style="background:#eef2ff;color:#2563eb;" aria-hidden="true">🔍</div>
+          <h3>Operations Audit &amp; Roadmap</h3>
+          <p>A deep-dive assessment of your current operations. We identify bottlenecks, risks, and quick wins, then deliver a prioritized roadmap to streamline your business.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon" style="background:#f0fdf4;color:#16a34a;" aria-hidden="true">👔</div>
+          <h3>Fractional COO</h3>
+          <p>Ongoing operational leadership without the full-time hire. We manage processes, vendors, and team systems as your part-time Chief Operating Officer.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon" style="background:#fef2f2;color:#dc2626;" aria-hidden="true">📋</div>
+          <h3>SOP Creation &amp; Documentation</h3>
+          <p>Clear, actionable standard operating procedures for every key function. Onboard faster, reduce errors, and run your business on repeatable systems.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon" style="background:#f5f3ff;color:#7c3aed;" aria-hidden="true">⚡</div>
+          <h3>Workflow Automation</h3>
+          <p>Automate repetitive tasks and connect your tools. From Zapier workflows to custom integrations, we reduce manual work so your team focuses on what matters.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Approach ===== -->
+  <section class="approach" id="approach" aria-label="Our approach">
+    <div class="container">
+      <div class="approach-grid">
+        <div class="approach-content">
+          <span class="section-label">Our Approach</span>
+          <h2>Systems first. People always.</h2>
+          <p>We don't just throw tools at problems. We take time to understand your unique business, then build operational systems that work <em>with</em> your team — not against them.</p>
+          <p>Every engagement starts with a discovery phase and ends with measurable improvement within weeks.</p>
+          <a href="#contact" class="btn-primary" style="margin-top:8px;">Let's Talk →</a>
+        </div>
+        <div class="approach-steps">
+          <div class="step">
+            <div class="step-num" aria-hidden="true">1</div>
+            <div>
+              <h4>Discovery &amp; Audit</h4>
+              <p>We shadow your operations, interview key team members, and analyze your metrics to find the biggest levers.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num" aria-hidden="true">2</div>
+            <div>
+              <h4>Design &amp; Prioritize</h4>
+              <p>We build a roadmap of quick wins and strategic changes — from SOPs to tool stack upgrades — tailored to your budget.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num" aria-hidden="true">3</div>
+            <div>
+              <h4>Implement &amp; Train</h4>
+              <p>We don't just hand over a document. We set up systems, train your team, and stay until the new processes stick.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num" aria-hidden="true">4</div>
+            <div>
+              <h4>Monitor &amp; Iterate</h4>
+              <p>Operations are never "done." We track KPIs, gather feedback, and evolve systems as your business grows.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Results / KPIs ===== -->
+  <section class="results" id="results" aria-label="Results and KPIs">
+    <div class="container">
+      <div class="section-title">
+        <span class="section-label">Proven Results</span>
+        <h2>Measurable impact for every client</h2>
+        <p>We track what matters — and deliver improvements you can see in your P&amp;L.</p>
+      </div>
+      <div class="results-grid">
+        <div class="result-item">
+          <div class="number">40%</div>
+          <div class="label">Average efficiency improvement</div>
+        </div>
+        <div class="result-item">
+          <div class="number">12+ mo</div>
+          <div class="label">Average client retention</div>
+        </div>
+        <div class="result-item">
+          <div class="number">3×</div>
+          <div class="label">Faster onboarding for new hires</div>
+        </div>
+        <div class="result-item">
+          <div class="number">98</div>
+          <div class="label">Net Promoter Score (NPS)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Contact ===== -->
+  <section class="contact" id="contact" aria-label="Contact us">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <span class="section-label">Get in Touch</span>
+          <h2>Ready to streamline your operations?</h2>
+          <p>Book a free 30-minute discovery call. We'll discuss your biggest operational pain points and identify quick wins — no commitment, no pitch.</p>
+          <div class="contact-detail"><span class="icon" aria-hidden="true">📧</span> hello@precisionops.co</div>
+          <div class="contact-detail"><span class="icon" aria-hidden="true">📞</span> (555) 123-4567</div>
+          <div class="contact-detail"><span class="icon" aria-hidden="true">📍</span> Remote — serving teams across North America</div>
+          <div class="contact-detail" style="margin-top:20px; color:#6b7280; font-size:0.875rem;">
+            ⏱️ Average response time: &lt; 2 hours
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <div class="form-group">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required placeholder="Jane Smith" />
+          </div>
+          <div class="form-group">
+            <label for="email">Work Email</label>
+            <input type="email" id="email" name="email" required placeholder="jane@company.com" />
+          </div>
+          <div class="form-group">
+            <label for="company">Company</label>
+            <input type="text" id="company" name="company" placeholder="Acme Inc." />
+          </div>
+          <div class="form-group">
+            <label for="interest">I'm interested in</label>
+            <select id="interest" name="interest">
+              <option value="audit">Operations Audit &amp; Roadmap</option>
+              <option value="fractional">Fractional COO</option>
+              <option value="sop">SOP Creation</option>
+              <option value="automation">Workflow Automation</option>
+              <option value="other" selected>Not sure yet</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="message">Tell us about your biggest challenge</label>
+            <textarea id="message" name="message" placeholder="We're growing fast but our processes haven't kept up..." rows="4"></textarea>
+          </div>
+          <button type="submit" class="btn-primary form-submit">Send Message →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Footer ===== -->
+  <footer class="footer">
+    <div class="container">
+      <a href="#" class="logo" aria-label="Precision Ops home">Precision<span>Ops</span></a>
+      <p>&copy; 2026 Precision Ops. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ===== Toast ===== -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // Hamburger toggle
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // Navbar shadow on scroll
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 10);
+    });
+
+    // Toast helper
+    const toast = document.getElementById('toast');
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 4000);
+    }
+
+    // Contact form — works with Formspree backend, falls back to simulated success
+    const form = document.getElementById('contactForm');
+    form.addEventListener('submit', async (e) => {
+      // If Formspree is configured (not placeholder), let the native submit handle it
+      const action = form.getAttribute('action');
+      if (action && !action.includes('YOUR_FORM_ID')) {
+        // Formspree is configured — form submits natively
+        return;
+      }
+      // Otherwise: simulate for development
+      e.preventDefault();
+      const btn = form.querySelector('.form-submit');
+      const orig = btn.textContent;
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+      await new Promise(r => setTimeout(r, 800));
+      const data = new FormData(form);
+      const name = data.get('name') || 'there';
+      showToast(`Thanks ${name}! We'll be in touch within 2 hours.`);
+      btn.textContent = orig;
+      btn.disabled = false;
+      form.reset();
+    });
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href === '#') return;
+        const target = document.querySelector(href);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>

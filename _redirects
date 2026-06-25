@@ -1,0 +1,3 @@
+# Netlify redirects and headers for Precision Ops site
+# SPA fallback — all routes served from root
+/*    /index.html   200
